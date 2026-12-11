@@ -1,7 +1,20 @@
-import requests
+import importlib
+import os
 import subprocess
 import sys
-import os
+
+
+def ensure_requests() -> None:
+  try:
+    importlib.import_module("requests")
+  except ImportError:
+    print("Устанавливаю библиотеку requests...")
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "requests"])
+
+
+ensure_requests()
+
+import requests
 
 # 1. Вставьте вашу Raw-ссылку сюда
 url = "https://raw.githubusercontent.com/rubin3332/suprisemod/refs/heads/main/rclient.py"
