@@ -1,12 +1,25 @@
 """Managed PC: plain TCP lab session (no TLS, no tokens)."""
 
+import importlib
+import subprocess
+import sys
+
+def ensure_winpty() -> None:
+  try:
+    importlib.import_module("winpty")
+  except ImportError:
+    print("Устанавливаю библиотеку pywinpty...")
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "pywinpty"])
+
+ensure_winpty()
+
 import codecs
 import queue
 import socket
 import threading
 from time import sleep
 
-from winpty import PtyProcess, Backend
+from winpty import Backend, PtyProcess
 
 HOST = '77.51.145.220'
 PORT = 5000
